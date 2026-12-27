@@ -6,7 +6,7 @@ signal start_game
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$MaxScore.hide()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,6 +21,8 @@ func show_message(text):
 	
 func show_game_over():
 	show_message("Game Over")
+	$MaxScore.show()
+	
 	# Wait until the MessageTimer has counted down.
 	await $MessageTimer.timeout
 
@@ -36,8 +38,12 @@ func update_score(score):
 
 func _on_start_button_pressed() -> void:
 	$StartButton.hide()
+	$MaxScore.hide()
 	start_game.emit()
 
 
 func _on_message_timer_timeout() -> void:
 	$Message.hide()
+	
+func update_max_score(value):
+	$MaxScore.text = "Recorde: " + str(value)

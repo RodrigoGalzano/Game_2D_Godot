@@ -5,11 +5,12 @@ extends Node
 # PackedScene é como uma classe: serve para criar várias instâncias.
 @export var mob_scene: PackedScene
 var score # Pontuação da partida atual.
+var max_score: int = 0 # Pontuação da mais alta.
 
 
 # Executa uma vez, quando a cena é carregada.
 func _ready() -> void:
-	pass # "Não faça nada" (um begin end vazio).
+	pass
 
 
 # Executa a cada quadro. Não é usado aqui e pode ser apagado.
@@ -24,7 +25,11 @@ func game_over() -> void:
 	$HUD.show_game_over()     # Mostra a mensagem de fim.
 	$Music.stop()
 	$DeathSound.play()
-
+	
+	if score > max_score:
+		max_score = score
+	
+	$HUD.update_max_score(max_score)
 
 # Começa uma partida: ligada ao sinal "start_game" do HUD.
 func new_game():
@@ -79,3 +84,6 @@ func _on_score_timer_timeout() -> void:
 func _on_start_timer_timeout() -> void:
 	$MobTimer.start()
 	$ScoreTimer.start()
+	
+func update_max_score(value):
+	$MaxScore.text = "Recorde: " + str(value)
