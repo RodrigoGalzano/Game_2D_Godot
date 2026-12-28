@@ -60,15 +60,18 @@ func _process(delta):
 # Tratador do sinal body_entered da Area2D (precisa estar conectado).
 # Dispara quando um corpo físico entra na área.
 func _on_body_entered(body: Node2D) -> void:
-	hide() # O jogador some ao ser atingido.
 	hit.emit() # Avisa quem estiver conectado ao sinal.
-	# Desativa a colisão para não disparar de novo. set_deferred adia a
-	# mudança, pois não se altera a física durante um callback dela.
-	$CollisionShape2D.set_deferred("disabled", true)
 
 
 # Não é do Godot: é um método nosso, para (re)iniciar o jogador.
 func start(pos):
 	position = pos
 	show()
+	$CollisionShape2D.disabled = false
+	
+# Deixa o jogador invencível e meio transparente por um tempo.
+func ficar_invencivel():
+	modulate.a = 0.4
+	await get_tree().create_timer(1.5).timeout
+	modulate.a = 1.0
 	$CollisionShape2D.disabled = false

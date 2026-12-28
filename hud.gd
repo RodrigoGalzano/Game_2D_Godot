@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+const CHEIO = preload("res://art/coracao_cheio.svg")
+const VAZIO = preload("res://art/coracao_vazio.svg")
+
 # Notifies `Main` node that the button has been pressed
 signal start_game
 
@@ -47,3 +50,7 @@ func _on_message_timer_timeout() -> void:
 	
 func update_max_score(value):
 	$MaxScore.text = "Recorde: " + str(value)
+		
+func update_lives(lives):
+	for i in $Vidas.get_child_count():
+		$Vidas.get_child(i).texture = CHEIO if i < lives else VAZIO

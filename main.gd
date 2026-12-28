@@ -6,6 +6,7 @@ extends Node
 @export var mob_scene: PackedScene
 var score # Pontuação da partida atual.
 var max_score: int = 0 # Pontuação da mais alta.
+var lives = 3
 
 
 # Executa uma vez, quando a cena é carregada.
@@ -20,22 +21,31 @@ func _process(delta: float) -> void:
 
 # Fim de jogo: deve ser ligada ao sinal "hit" do Player.
 func game_over() -> void:
-	$ScoreTimer.stop()        # Para de contar pontos.
-	$MobTimer.stop()          # Para de criar monstros.
-	$HUD.show_game_over()     # Mostra a mensagem de fim.
-	$Music.stop()
-	$DeathSound.play()
+	lives = lives - 1
+	$HUD.update_lives(lives)
 	
-	if score > max_score:
-		max_score = score
-	
-	$HUD.update_max_score(max_score)
+	if lives == 0: 
+		$ScoreTimer.stop()        # Para de contar pontos.
+		$MobTimer.stop()          # Para de criar monstros.
+		$HUD.show_game_over()     # Mostra a mensagem de fim.
+		$Music.stop()
+		$Player.hide()
+		$DeathSound.play()
+		
+		if score > max_score:
+			max_score = score
+		
+		$HUD.update_max_score(max_score)
+	else:
+		$Player.ficar_invencivel()
 
 # Começa uma partida: ligada ao sinal "start_game" do HUD.
 func new_game():
 	score = 0
 	# Remove os monstros que sobraram (todos do grupo "mobs").
 	get_tree().call_group("mobs", "queue_free")
+	lives = 3
+	$HUD.update_lives(lives)
 	# Coloca o jogador na posição do marcador StartPosition.
 	$Player.start($StartPosition.position)
 	$StartTimer.start()       # Pausa inicial antes de começar.
